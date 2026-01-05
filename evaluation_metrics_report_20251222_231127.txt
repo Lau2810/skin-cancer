@@ -1,0 +1,226 @@
+================================================================================
+Complete Evaluation Metrics for All Best Models
+Evaluation Time: 2025-12-22 23:11:27
+Test Dataset Size: 496 images
+Classes: ['benign', 'malignant']
+================================================================================
+
+
+1. RESNET101
+--------------------------------------------------------------------------------
+Model File: best_model_resnet101_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.9093 (90.93%)
+  • Recall/Sensitivity:    0.9032 (90.32%)
+  • Precision:             0.9143 (91.43%)
+  • True Negative Rate:    0.9153 (91.53%)
+  • ROC AUC:               0.9744
+
+Confusion Matrix:
+  • True Positives (TP):   224
+  • True Negatives (TN):   227
+  • False Positives (FP):  21
+  • False Negatives (FN):  24
+
+
+2. MOBILENETV3_LARGE
+--------------------------------------------------------------------------------
+Model File: best_model_mobilenetv3_large_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.9052 (90.52%)
+  • Recall/Sensitivity:    0.9315 (93.15%)
+  • Precision:             0.8851 (88.51%)
+  • True Negative Rate:    0.8790 (87.90%)
+  • ROC AUC:               0.9638
+
+Confusion Matrix:
+  • True Positives (TP):   231
+  • True Negatives (TN):   218
+  • False Positives (FP):  30
+  • False Negatives (FN):  17
+
+
+3. DENSENET169
+--------------------------------------------------------------------------------
+Model File: best_model_densenet169_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.9032 (90.32%)
+  • Recall/Sensitivity:    0.9315 (93.15%)
+  • Precision:             0.8817 (88.17%)
+  • True Negative Rate:    0.8750 (87.50%)
+  • ROC AUC:               0.9679
+
+Confusion Matrix:
+  • True Positives (TP):   231
+  • True Negatives (TN):   217
+  • False Positives (FP):  31
+  • False Negatives (FN):  17
+
+
+4. RESNET18
+--------------------------------------------------------------------------------
+Model File: best_model_resnet18_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8952 (89.52%)
+  • Recall/Sensitivity:    0.9274 (92.74%)
+  • Precision:             0.8712 (87.12%)
+  • True Negative Rate:    0.8629 (86.29%)
+  • ROC AUC:               0.9694
+
+Confusion Matrix:
+  • True Positives (TP):   230
+  • True Negatives (TN):   214
+  • False Positives (FP):  34
+  • False Negatives (FN):  18
+
+
+5. RESNET50
+--------------------------------------------------------------------------------
+Model File: best_model_resnet50_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8770 (87.70%)
+  • Recall/Sensitivity:    0.8710 (87.10%)
+  • Precision:             0.8816 (88.16%)
+  • True Negative Rate:    0.8831 (88.31%)
+  • ROC AUC:               0.9588
+
+Confusion Matrix:
+  • True Positives (TP):   216
+  • True Negatives (TN):   219
+  • False Positives (FP):  29
+  • False Negatives (FN):  32
+
+
+6. MOBILENETV3_SMALL
+--------------------------------------------------------------------------------
+Model File: best_model_mobilenetv3_small_lr0.001_adam.pth
+Configuration: Learning Rate=0.001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8690 (86.90%)
+  • Recall/Sensitivity:    0.9153 (91.53%)
+  • Precision:             0.8376 (83.76%)
+  • True Negative Rate:    0.8226 (82.26%)
+  • ROC AUC:               0.9596
+
+Confusion Matrix:
+  • True Positives (TP):   227
+  • True Negatives (TN):   204
+  • False Positives (FP):  44
+  • False Negatives (FN):  21
+
+
+7. VGG16
+--------------------------------------------------------------------------------
+Model File: best_model_vgg16_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8649 (86.49%)
+  • Recall/Sensitivity:    0.8992 (89.92%)
+  • Precision:             0.8415 (84.15%)
+  • True Negative Rate:    0.8306 (83.06%)
+  • ROC AUC:               0.9546
+
+Confusion Matrix:
+  • True Positives (TP):   223
+  • True Negatives (TN):   206
+  • False Positives (FP):  42
+  • False Negatives (FN):  25
+
+
+8. MOBILENETV2
+--------------------------------------------------------------------------------
+Model File: best_model_mobilenetv2_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8649 (86.49%)
+  • Recall/Sensitivity:    0.8790 (87.90%)
+  • Precision:             0.8549 (85.49%)
+  • True Negative Rate:    0.8508 (85.08%)
+  • ROC AUC:               0.9562
+
+Confusion Matrix:
+  • True Positives (TP):   218
+  • True Negatives (TN):   211
+  • False Positives (FP):  37
+  • False Negatives (FN):  30
+
+
+9. VGG19
+--------------------------------------------------------------------------------
+Model File: best_model_vgg19_lr0.001_sgd.pth
+Configuration: Learning Rate=0.001, Optimizer=sgd
+
+Performance Metrics:
+  • Accuracy:              0.8468 (84.68%)
+  • Recall/Sensitivity:    0.8871 (88.71%)
+  • Precision:             0.8209 (82.09%)
+  • True Negative Rate:    0.8065 (80.65%)
+  • ROC AUC:               0.9400
+
+Confusion Matrix:
+  • True Positives (TP):   220
+  • True Negatives (TN):   200
+  • False Positives (FP):  48
+  • False Negatives (FN):  28
+
+
+10. ALEXNET
+--------------------------------------------------------------------------------
+Model File: best_model_alexnet_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.8448 (84.48%)
+  • Recall/Sensitivity:    0.8468 (84.68%)
+  • Precision:             0.8434 (84.34%)
+  • True Negative Rate:    0.8427 (84.27%)
+  • ROC AUC:               0.9341
+
+Confusion Matrix:
+  • True Positives (TP):   210
+  • True Negatives (TN):   209
+  • False Positives (FP):  39
+  • False Negatives (FN):  38
+
+
+11. GOOGLENET
+--------------------------------------------------------------------------------
+Model File: best_model_googlenet_lr0.0001_adam.pth
+Configuration: Learning Rate=0.0001, Optimizer=adam
+
+Performance Metrics:
+  • Accuracy:              0.7944 (79.44%)
+  • Recall/Sensitivity:    0.9355 (93.55%)
+  • Precision:             0.7296 (72.96%)
+  • True Negative Rate:    0.6532 (65.32%)
+  • ROC AUC:               0.8823
+
+Confusion Matrix:
+  • True Positives (TP):   232
+  • True Negatives (TN):   162
+  • False Positives (FP):  86
+  • False Negatives (FN):  16
+
+
+================================================================================
+Global Summary
+================================================================================
+
+Highest Accuracy: RESNET101 - 0.9093
+Highest Recall: GOOGLENET - 0.9355
+Highest Precision: RESNET101 - 0.9143
+Highest True Negative Rate: RESNET101 - 0.9153
+Highest ROC AUC: RESNET101 - 0.9744

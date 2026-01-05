@@ -1,0 +1,33 @@
+实验结果记录
+开始时间: 2025-12-20 11:09:33
+训练设置: Epochs=25, Batch Size=32, Patience=5
+================================================================================
+
+Model: resnet18 | LR: 0.001 | Optimizer: adam | ERROR: Unknown model: resnet18
+Model: resnet18 | LR: 0.0001 | Optimizer: adam | ERROR: Unknown model: resnet18
+Model: resnet18 | LR: 0.01 | Optimizer: adam | ERROR: Unknown model: resnet18
+Model: resnet18 | LR: 0.001 | Optimizer: sgd | ERROR: Unknown model: resnet18
+Model: resnet18 | LR: 0.0001 | Optimizer: sgd | ERROR: Unknown model: resnet18
+Model: resnet18 | LR: 0.01 | Optimizer: sgd | ERROR: Unknown model: resnet18
+Model: resnet50 | LR: 0.001 | Optimizer: adam | ERROR: Unknown model: resnet50
+Model: resnet50 | LR: 0.0001 | Optimizer: adam | ERROR: Unknown model: resnet50
+Model: resnet50 | LR: 0.01 | Optimizer: adam | ERROR: Unknown model: resnet50
+Model: resnet50 | LR: 0.001 | Optimizer: sgd | ERROR: Unknown model: resnet50
+Model: resnet50 | LR: 0.0001 | Optimizer: sgd | ERROR: Unknown model: resnet50
+Model: resnet50 | LR: 0.01 | Optimizer: sgd | ERROR: Unknown model: resnet50
+Model: resnet101 | LR: 0.001 | Optimizer: adam | ERROR: Unknown model: resnet101
+Model: resnet101 | LR: 0.0001 | Optimizer: adam | ERROR: Unknown model: resnet101
+Model: resnet101 | LR: 0.01 | Optimizer: adam | ERROR: Unknown model: resnet101
+Model: resnet101 | LR: 0.001 | Optimizer: sgd | ERROR: Unknown model: resnet101
+Model: resnet101 | LR: 0.0001 | Optimizer: sgd | ERROR: Unknown model: resnet101
+Model: resnet101 | LR: 0.01 | Optimizer: sgd | ERROR: Unknown model: resnet101
+Model: vgg16 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.8548
+Model: vgg16 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9234
+Model: vgg16 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.5000
+Model: vgg16 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8730
+Model: vgg16 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8448
+Model: vgg16 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.5000
+
+vgg16 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9234
+--------------------------------------------------------------------------------
+

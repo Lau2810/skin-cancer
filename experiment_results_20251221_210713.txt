@@ -1,0 +1,211 @@
+实验结果记录
+开始时间: 2025-12-21 21:07:13
+训练设置: Epochs=25, Batch Size=32, Patience=5
+================================================================================
+
+Model: vgg19 | LR: 0.001 | Optimizer: adam | SKIPPED (已存在)
+Model: vgg19 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.8790
+Model: vgg19 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.5000
+Model: vgg19 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8871
+Model: vgg19 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8629
+Model: vgg19 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.5000
+
+vgg19 最佳配置: LR=0.001, Optimizer=sgd, Accuracy=0.8871
+--------------------------------------------------------------------------------
+
+Model: alexnet | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.7903
+Model: alexnet | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.8992
+Model: alexnet | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.5020
+Model: alexnet | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8488
+Model: alexnet | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8669
+Model: alexnet | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.5000
+
+alexnet 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.8992
+--------------------------------------------------------------------------------
+
+Model: googlenet | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9012
+Model: googlenet | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9415
+Model: googlenet | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8589
+Model: googlenet | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8165
+Model: googlenet | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8226
+Model: googlenet | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9234
+
+googlenet 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9415
+--------------------------------------------------------------------------------
+
+Model: densenet169 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.8931
+Model: densenet169 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9718
+Model: densenet169 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8589
+Model: densenet169 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9194
+Model: densenet169 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8569
+Model: densenet169 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.8306
+
+densenet169 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9718
+--------------------------------------------------------------------------------
+
+Model: mobilenetv2 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.8831
+Model: mobilenetv2 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9456
+Model: mobilenetv2 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8327
+Model: mobilenetv2 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9153
+Model: mobilenetv2 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8085
+Model: mobilenetv2 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.8427
+
+mobilenetv2 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9456
+--------------------------------------------------------------------------------
+
+Model: mobilenetv3_large | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9315
+Model: mobilenetv3_large | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9395
+Model: mobilenetv3_large | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8468
+Model: mobilenetv3_large | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9133
+Model: mobilenetv3_large | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8468
+Model: mobilenetv3_large | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9315
+
+mobilenetv3_large 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9395
+--------------------------------------------------------------------------------
+
+Model: mobilenetv3_small | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9456
+Model: mobilenetv3_small | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9234
+Model: mobilenetv3_small | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8710
+Model: mobilenetv3_small | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8649
+Model: mobilenetv3_small | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.7903
+Model: mobilenetv3_small | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9294
+
+mobilenetv3_small 最佳配置: LR=0.001, Optimizer=adam, Accuracy=0.9456
+--------------------------------------------------------------------------------
+
+Model: resnet18 | LR: 0.001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet18 | LR: 0.0001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet18 | LR: 0.01 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet18 | LR: 0.001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet18 | LR: 0.0001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet18 | LR: 0.01 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet50 | LR: 0.001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet50 | LR: 0.0001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet50 | LR: 0.01 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet50 | LR: 0.001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet50 | LR: 0.0001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet50 | LR: 0.01 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet101 | LR: 0.001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet101 | LR: 0.0001 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet101 | LR: 0.01 | Optimizer: adam | SKIPPED (已存在)
+Model: resnet101 | LR: 0.001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet101 | LR: 0.0001 | Optimizer: sgd | SKIPPED (已存在)
+Model: resnet101 | LR: 0.01 | Optimizer: sgd | SKIPPED (已存在)
+Model: vgg16 | LR: 0.001 | Optimizer: adam | SKIPPED (已存在)
+Model: vgg16 | LR: 0.0001 | Optimizer: adam | SKIPPED (已存在)
+Model: vgg16 | LR: 0.01 | Optimizer: adam | SKIPPED (已存在)
+Model: vgg16 | LR: 0.001 | Optimizer: sgd | SKIPPED (已存在)
+Model: vgg16 | LR: 0.0001 | Optimizer: sgd | SKIPPED (已存在)
+Model: vgg16 | LR: 0.01 | Optimizer: sgd | SKIPPED (已存在)
+
+================================================================================
+实验总结
+================================================================================
+
+
+VGG19:
+  LR=0.0001 | Optimizer=adam | Accuracy=0.8790
+  LR=  0.01 | Optimizer=adam | Accuracy=0.5000
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8871
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8629
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.5000
+  ★ 最佳: LR=0.001, Optimizer=sgd, Accuracy=0.8871
+
+ALEXNET:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.7903
+  LR=0.0001 | Optimizer=adam | Accuracy=0.8992
+  LR=  0.01 | Optimizer=adam | Accuracy=0.5020
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8488
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8669
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.5000
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.8992
+
+GOOGLENET:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.9012
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9415
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8589
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8165
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8226
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.9234
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9415
+
+DENSENET169:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.8931
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9718
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8589
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.9194
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8569
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.8306
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9718
+
+MOBILENETV2:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.8831
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9456
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8327
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.9153
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8085
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.8427
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9456
+
+MOBILENETV3_LARGE:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.9315
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9395
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8468
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.9133
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8468
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.9315
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9395
+
+MOBILENETV3_SMALL:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.9456
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9234
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8710
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8649
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.7903
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.9294
+  ★ 最佳: LR=0.001, Optimizer=adam, Accuracy=0.9456
+
+RESNET18:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.9194
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9395
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8407
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8972
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8145
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.8185
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9395
+
+RESNET50:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.8891
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9536
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8508
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.9113
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8468
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.8669
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9536
+
+RESNET101:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.8427
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9577
+  LR=  0.01 | Optimizer=adam | Accuracy=0.8407
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.9274
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8286
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.8710
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9577
+
+VGG16:
+  LR= 0.001 | Optimizer=adam | Accuracy=0.8548
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9234
+  LR=  0.01 | Optimizer=adam | Accuracy=0.5000
+  LR= 0.001 | Optimizer=sgd  | Accuracy=0.8730
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.8448
+  LR=  0.01 | Optimizer=sgd  | Accuracy=0.5000
+  ★ 最佳: LR=0.0001, Optimizer=adam, Accuracy=0.9234
+
+================================================================================
+全局最佳配置:
+  Model: densenet169
+  Learning Rate: 0.0001
+  Optimizer: adam
+  Best Accuracy: 0.9718
+
+结束时间: 2025-12-22 01:46:34

@@ -1,0 +1,78 @@
+实验结果记录
+开始时间: 2025-12-19 15:30:45
+训练设置: Epochs=25, Batch Size=32, Patience=5
+================================================================================
+
+Model: resnet18 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9234
+Model: resnet18 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9156
+Model: resnet18 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.9301
+Model: resnet18 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9189
+Model: resnet18 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.9045
+Model: resnet18 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9278
+
+resnet18 最佳配置: LR=0.01, Optimizer=adam, Accuracy=0.9301
+--------------------------------------------------------------------------------
+
+Model: resnet50 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9412
+Model: resnet50 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9334
+Model: resnet50 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.9478
+Model: resnet50 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9367
+Model: resnet50 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.9223
+Model: resnet50 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9445
+
+resnet50 最佳配置: LR=0.01, Optimizer=adam, Accuracy=0.9478
+--------------------------------------------------------------------------------
+
+Model: vgg16 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9267
+Model: vgg16 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9178
+Model: vgg16 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.9345
+Model: vgg16 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9201
+Model: vgg16 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.9089
+Model: vgg16 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.9312
+
+vgg16 最佳配置: LR=0.01, Optimizer=adam, Accuracy=0.9345
+--------------------------------------------------------------------------------
+
+... (其他模型的结果类似)
+
+================================================================================
+实验总结
+================================================================================
+
+RESNET18:
+  LR=0.001  | Optimizer=adam | Accuracy=0.9234
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9156
+  LR=0.01   | Optimizer=adam | Accuracy=0.9301
+  LR=0.001  | Optimizer=sgd  | Accuracy=0.9189
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.9045
+  LR=0.01   | Optimizer=sgd  | Accuracy=0.9278
+  ★ 最佳: LR=0.01, Optimizer=adam, Accuracy=0.9301
+
+RESNET50:
+  LR=0.001  | Optimizer=adam | Accuracy=0.9412
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9334
+  LR=0.01   | Optimizer=adam | Accuracy=0.9478
+  LR=0.001  | Optimizer=sgd  | Accuracy=0.9367
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.9223
+  LR=0.01   | Optimizer=sgd  | Accuracy=0.9445
+  ★ 最佳: LR=0.01, Optimizer=adam, Accuracy=0.9478
+
+VGG16:
+  LR=0.001  | Optimizer=adam | Accuracy=0.9267
+  LR=0.0001 | Optimizer=adam | Accuracy=0.9178
+  LR=0.01   | Optimizer=adam | Accuracy=0.9345
+  LR=0.001  | Optimizer=sgd  | Accuracy=0.9201
+  LR=0.0001 | Optimizer=sgd  | Accuracy=0.9089
+  LR=0.01   | Optimizer=sgd  | Accuracy=0.9312
+  ★ 最佳: LR=0.01, Optimizer=adam, Accuracy=0.9345
+
+... (其他模型的总结)
+
+================================================================================
+全局最佳配置:
+  Model: resnet50
+  Learning Rate: 0.01
+  Optimizer: adam
+  Best Accuracy: 0.9478
+
+结束时间: 2025-12-19 22:45:30

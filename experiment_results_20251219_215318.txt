@@ -1,0 +1,35 @@
+实验结果记录
+开始时间: 2025-12-19 21:53:18
+训练设置: Epochs=25, Batch Size=32, Patience=5
+================================================================================
+
+Model: resnet18 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.9194
+Model: resnet18 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9395
+Model: resnet18 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8407
+Model: resnet18 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.8972
+Model: resnet18 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8145
+Model: resnet18 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.8185
+
+resnet18 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9395
+--------------------------------------------------------------------------------
+
+Model: resnet50 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.8891
+Model: resnet50 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9536
+Model: resnet50 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8508
+Model: resnet50 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9113
+Model: resnet50 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8468
+Model: resnet50 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.8669
+
+resnet50 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9536
+--------------------------------------------------------------------------------
+
+Model: resnet101 | LR: 0.001 | Optimizer: adam | Best Accuracy: 0.8427
+Model: resnet101 | LR: 0.0001 | Optimizer: adam | Best Accuracy: 0.9577
+Model: resnet101 | LR: 0.01 | Optimizer: adam | Best Accuracy: 0.8407
+Model: resnet101 | LR: 0.001 | Optimizer: sgd | Best Accuracy: 0.9274
+Model: resnet101 | LR: 0.0001 | Optimizer: sgd | Best Accuracy: 0.8286
+Model: resnet101 | LR: 0.01 | Optimizer: sgd | Best Accuracy: 0.8710
+
+resnet101 最佳配置: LR=0.0001, Optimizer=adam, Accuracy=0.9577
+--------------------------------------------------------------------------------
+
