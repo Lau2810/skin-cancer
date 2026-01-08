@@ -8,25 +8,25 @@ from torch.optim import lr_scheduler
 import datetime
 import os
 
-# 设置环境变量以尝试使用 GPU 兼容模式
+# Set environment variables for GPU compatibility mode
 os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
 os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'max_split_size_mb:128'
 
-# 尝试启用 JIT 融合优化
+# Try to enable JIT fusion optimization
 torch._C._jit_set_profiling_executor(False)
 torch._C._jit_set_profiling_mode(False)
 
-# 配置
+# Configuration
 NUM_EPOCHS = 25
 BATCH_SIZE = 32
 PATIENCE = 5
 
-# ImageNet 的标准均值和标准差
+# ImageNet standard mean and standard deviation
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 IMAGE_SIZE = 224
 
-# 数据转换
+# Data transforms
 train_transforms = transforms.Compose([
     transforms.RandomRotation(15),
     transforms.RandomResizedCrop(IMAGE_SIZE),
@@ -44,7 +44,7 @@ eval_transforms = transforms.Compose([
 
 DATA_DIR = './dataset'
 
-# 加载数据集
+# Load datasets
 train_dataset = datasets.ImageFolder(root=f'{DATA_DIR}/train', transform=train_transforms)
 valid_dataset = datasets.ImageFolder(root=f'{DATA_DIR}/valid', transform=eval_transforms)
 test_dataset = datasets.ImageFolder(root=f'{DATA_DIR}/test', transform=eval_transforms)
@@ -52,38 +52,39 @@ test_dataset = datasets.ImageFolder(root=f'{DATA_DIR}/test', transform=eval_tran
 num_classes = len(train_dataset.classes)
 print(f"Number of classes: {num_classes}")
 
-# 使用多个 worker 进程加速数据加载（GPU训练时可提高效率）
-# Windows系统建议使用0或较小值避免多进程问题
-num_workers = 0 if os.name == 'nt' else 4  # Windows用0，Linux/Mac用4
+# Use multiple worker processes to speed up data loading (improves efficiency during GPU training)
+# Windows systems recommend using 0 or smaller values to avoid multiprocessing issues
+num_workers = 0 if os.name == 'nt' else 4  # Windows use 0, Linux/Mac use 4
 train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, num_workers=num_workers, pin_memory=True)
 valid_loader = DataLoader(valid_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=num_workers, pin_memory=True)
 test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=num_workers, pin_memory=True)
 
-# 设备选择: 自动检测并使用GPU
+# Device selection: Automatically detect and use GPU
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
 print(f"\n{'='*60}")
-print(f"设备: {device}")
+print(f"Device: {device}")
 if torch.cuda.is_available():
     print(f"GPU: {torch.cuda.get_device_name(0)}")
-    print(f"CUDA版本: {torch.version.cuda}")
-    print(f"总显存: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
-    print(f"使用GPU加速训练")
+    print(f"CUDA Version: {torch.version.cuda}")
+    print(f"Total Memory: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
+    print(f"Using GPU for accelerated training")
 else:
-    print(f"警告: GPU不可用，使用CPU训练")
+    print(f"Warning: GPU not available, using CPU for training")
 print(f"{'='*60}\n")
 
 
 def train_model(model, criterion, optimizer, scheduler, model_name, lr, opt_name, num_epochs=25, patience=5):
-    """训练模型并返回最佳准确率"""
+    """Train model and return best accuracy and lowest loss"""
     best_acc = 0.0
+    best_loss = float('inf')
     patience_counter = 0
     
-    # 显示模型所在设备，确认在GPU上
+    # Display model device, confirm on GPU
     model_device = next(model.parameters()).device
-    print(f'模型设备: {model_device}')
+    print(f'Model Device: {model_device}')
     if torch.cuda.is_available():
-        print(f'显存使用: {torch.cuda.memory_allocated(0) / 1024**2:.0f} MB / {torch.cuda.get_device_properties(0).total_memory / 1024**2:.0f} MB')
+        print(f'Memory Usage: {torch.cuda.memory_allocated(0) / 1024**2:.0f} MB / {torch.cuda.get_device_properties(0).total_memory / 1024**2:.0f} MB')
     print()
     
     for epoch in range(num_epochs):
@@ -128,27 +129,35 @@ def train_model(model, criterion, optimizer, scheduler, model_name, lr, opt_name
             print(f'{phase} Loss: {epoch_loss:.4f} Acc: {epoch_acc:.4f}')
 
             if phase == 'valid':
+                # Save best accuracy model
                 if epoch_acc > best_acc:
                     best_acc = epoch_acc
                     patience_counter = 0
-                    # 使用参数命名保存模型
+                    # Save model with parameter naming
                     model_filename = f'best_model_{model_name}_lr{lr}_{opt_name}.pth'
                     torch.save(model.state_dict(), model_filename)
-                    print(f'保存新的最佳模型: {model_filename}, 验证准确率: {best_acc:.4f}')
+                    print(f'Saved new best model (accuracy): {model_filename}, Validation Accuracy: {best_acc:.4f}')
                 else:
                     patience_counter += 1
-                    print(f'验证准确率未提升, patience计数: {patience_counter}/{patience}')
+                    print(f'Validation accuracy not improved, patience count: {patience_counter}/{patience}')
+                
+                # Save best loss model
+                if epoch_loss < best_loss:
+                    best_loss = epoch_loss
+                    loss_model_filename = f'best_loss_model_{model_name}_lr{lr}_{opt_name}.pth'
+                    torch.save(model.state_dict(), loss_model_filename)
+                    print(f'Saved new best model (loss): {loss_model_filename}, Validation Loss: {best_loss:.4f}')
                 
                 if patience_counter >= patience:
-                    print(f'\n早停触发！验证准确率连续{patience}个epoch未提升。')
-                    print(f'最佳验证准确率: {best_acc:.4f}')
-                    return best_acc.item()
+                    print(f'\nEarly stopping triggered! Validation accuracy did not improve for {patience} consecutive epochs.')
+                    print(f'Best Validation Accuracy: {best_acc:.4f}, Lowest Validation Loss: {best_loss:.4f}')
+                    return best_acc.item(), best_loss
     
-    return best_acc.item()
+    return best_acc.item(), best_loss
 
 
 def create_model(model_name, num_classes):
-    """根据模型名称创建模型"""
+    """Create model based on model name"""
     if model_name == 'resnet18':
         model = models.resnet18(weights='IMAGENET1K_V1')
         num_ftrs = model.fc.in_features
@@ -200,31 +209,31 @@ def create_model(model_name, num_classes):
 
 
 def run_experiment(model_name, lr, optimizer_name):
-    """运行单个实验"""
-    # 检查模型文件是否已存在
+    """Run single experiment"""
+    # Check if model file already exists
     model_filename = f'best_model_{model_name}_lr{lr}_{optimizer_name}.pth'
     if os.path.exists(model_filename):
-        print(f"\n⊙ 跳过已完成的实验: {model_name} | LR: {lr} | Optimizer: {optimizer_name}")
-        print(f"  模型文件已存在: {model_filename}")
-        return None  # 返回None表示跳过
+        print(f"\n⊙ Skipping completed experiment: {model_name} | LR: {lr} | Optimizer: {optimizer_name}")
+        print(f"  Model file already exists: {model_filename}")
+        return None  # Return None to indicate skip
     
     print("\n" + "="*80)
-    print(f"开始实验: {model_name} | LR: {lr} | Optimizer: {optimizer_name}")
+    print(f"Starting experiment: {model_name} | LR: {lr} | Optimizer: {optimizer_name}")
     print("="*80)
     
-    # 清理GPU缓存
+    # Clear GPU cache
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     
     model = None
     try:
-        # 创建模型
+        # Create model
         model = create_model(model_name, num_classes)
         
-        # 定义损失函数
+        # Define loss function
         criterion = nn.CrossEntropyLoss()
         
-        # 定义优化器
+        # Define optimizer
         if optimizer_name == 'adam':
             optimizer = optim.Adam(model.parameters(), lr=lr)
         elif optimizer_name == 'sgd':
@@ -232,36 +241,42 @@ def run_experiment(model_name, lr, optimizer_name):
         else:
             raise ValueError(f"Unknown optimizer: {optimizer_name}")
         
-        # 学习率调度器
+        # Learning rate scheduler
         scheduler = lr_scheduler.StepLR(optimizer, step_size=7, gamma=0.1)
         
-        # 训练模型
-        best_acc = train_model(model, criterion, optimizer, scheduler, 
-                              model_name, lr, optimizer_name, 
-                              num_epochs=NUM_EPOCHS, patience=PATIENCE)
+        # Train model
+        best_acc, best_loss = train_model(model, criterion, optimizer, scheduler, 
+                                          model_name, lr, optimizer_name, 
+                                          num_epochs=NUM_EPOCHS, patience=PATIENCE)
         
-        return best_acc
+        return best_acc, best_loss
     
     finally:
-        # 确保清理资源
+        # Ensure resource cleanup
         if model is not None:
             del model
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        # 强制垃圾回收
+        # Force garbage collection
         import gc
         gc.collect()
 
 
 def main():
-    """主函数：运行所有实验"""
-    # 定义所有模型 - 从 vgg19 开始
+    """Main function: Run all experiments"""
+    # Define all models
     models_list = [
         'resnet18', 'resnet50', 'resnet101',
-        'vgg16'
+        'vgg16', 'vgg19',
+        'alexnet',
+        'googlenet',
+        'densenet169',
+        'mobilenetv2',
+        'mobilenetv3_large',
+        'mobilenetv3_small'
     ]
     
-    # 定义6种参数组合
+    # Define 6 parameter combinations
     experiments = [
         {'lr': 0.001, 'optimizer': 'adam'},
         {'lr': 0.0001, 'optimizer': 'adam'},
@@ -271,25 +286,25 @@ def main():
         {'lr': 0.01, 'optimizer': 'sgd'},
     ]
     
-    # 创建带时间戳的结果文件，避免覆盖之前的记录
+    # Create timestamped results file to avoid overwriting previous records
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     results_file = f'experiment_results_{timestamp}.txt'
     readable_timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     
     with open(results_file, 'w', encoding='utf-8') as f:
-        f.write(f"实验结果记录\n")
-        f.write(f"开始时间: {readable_timestamp}\n")
-        f.write(f"训练设置: Epochs={NUM_EPOCHS}, Batch Size={BATCH_SIZE}, Patience={PATIENCE}\n")
+        f.write(f"Experiment Results Record\n")
+        f.write(f"Start Time: {readable_timestamp}\n")
+        f.write(f"Training Settings: Epochs={NUM_EPOCHS}, Batch Size={BATCH_SIZE}, Patience={PATIENCE}\n")
         f.write("="*80 + "\n\n")
     
-    print(f"\n结果将保存到: {results_file}\n")
+    print(f"\nResults will be saved to: {results_file}\n")
     
-    # 运行所有实验
+    # Run all experiments
     all_results = []
     
     for model_name in models_list:
         print(f"\n{'#'*80}")
-        print(f"# 开始训练模型: {model_name.upper()}")
+        print(f"# Starting training for model: {model_name.upper()}")
         print(f"{'#'*80}\n")
         
         model_results = []
@@ -299,83 +314,98 @@ def main():
             opt = exp['optimizer']
             
             try:
-                best_acc = run_experiment(model_name, lr, opt)
+                result_tuple = run_experiment(model_name, lr, opt)
                 
-                # 如果返回None，说明实验被跳过
-                if best_acc is None:
+                # If returns None, experiment was skipped
+                if result_tuple is None:
                     with open(results_file, 'a', encoding='utf-8') as f:
-                        f.write(f"Model: {model_name} | LR: {lr} | Optimizer: {opt} | SKIPPED (已存在)\n")
+                        f.write(f"Model: {model_name} | LR: {lr} | Optimizer: {opt} | SKIPPED (already exists)\n")
                     continue
+                
+                best_acc, best_loss = result_tuple
                 
                 result = {
                     'model': model_name,
                     'lr': lr,
                     'optimizer': opt,
-                    'best_acc': best_acc
+                    'best_acc': best_acc,
+                    'best_loss': best_loss
                 }
                 model_results.append(result)
                 all_results.append(result)
                 
-                # 实时写入结果
+                # Write results in real-time
                 with open(results_file, 'a', encoding='utf-8') as f:
-                    f.write(f"Model: {model_name} | LR: {lr} | Optimizer: {opt} | Best Accuracy: {best_acc:.4f}\n")
+                    f.write(f"Model: {model_name} | LR: {lr} | Optimizer: {opt} | Best Accuracy: {best_acc:.4f} | Best Loss: {best_loss:.4f}\n")
                 
-                print(f"\n✓ 完成: {model_name} | LR: {lr} | Optimizer: {opt} | Best Acc: {best_acc:.4f}")
+                print(f"\n✓ Completed: {model_name} | LR: {lr} | Optimizer: {opt} | Best Acc: {best_acc:.4f} | Best Loss: {best_loss:.4f}")
                 
-                # 显示当前GPU状态
+                # Display current GPU status
                 if torch.cuda.is_available():
                     print(f"GPU显存使用: {torch.cuda.memory_allocated(0) / 1024**3:.2f} GB / {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
                 
             except Exception as e:
-                print(f"\n✗ 错误: {model_name} | LR: {lr} | Optimizer: {opt}")
-                print(f"错误信息: {str(e)}")
+                print(f"\n✗ Error: {model_name} | LR: {lr} | Optimizer: {opt}")
+                print(f"Error message: {str(e)}")
                 import traceback
-                print(f"详细错误:\n{traceback.format_exc()}")
+                print(f"Detailed error:\n{traceback.format_exc()}")
                 with open(results_file, 'a', encoding='utf-8') as f:
                     f.write(f"Model: {model_name} | LR: {lr} | Optimizer: {opt} | ERROR: {str(e)}\n")
                 
-                # 错误后清理GPU
+                # Clean up GPU after error
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
         
-        # 写入该模型的最佳结果
+        # Write best results for this model
         if model_results:
-            best_result = max(model_results, key=lambda x: x['best_acc'])
+            best_acc_result = max(model_results, key=lambda x: x['best_acc'])
+            best_loss_result = min(model_results, key=lambda x: x['best_loss'])
             with open(results_file, 'a', encoding='utf-8') as f:
-                f.write(f"\n{model_name} 最佳配置: LR={best_result['lr']}, Optimizer={best_result['optimizer']}, Accuracy={best_result['best_acc']:.4f}\n")
+                f.write(f"\n{model_name} Best Accuracy Config: LR={best_acc_result['lr']}, Optimizer={best_acc_result['optimizer']}, Accuracy={best_acc_result['best_acc']:.4f}, Loss={best_acc_result['best_loss']:.4f}\n")
+                f.write(f"{model_name} Lowest Loss Config: LR={best_loss_result['lr']}, Optimizer={best_loss_result['optimizer']}, Accuracy={best_loss_result['best_acc']:.4f}, Loss={best_loss_result['best_loss']:.4f}\n")
                 f.write("-"*80 + "\n\n")
     
-    # 写入总结
+    # Write summary
     with open(results_file, 'a', encoding='utf-8') as f:
         f.write("\n" + "="*80 + "\n")
-        f.write("实验总结\n")
+        f.write("Experiment Summary\n")
         f.write("="*80 + "\n\n")
         
-        # 按模型分组显示
+        # Display grouped by model
         for model_name in models_list:
             f.write(f"\n{model_name.upper()}:\n")
             model_exps = [r for r in all_results if r['model'] == model_name]
             if model_exps:
                 for r in model_exps:
-                    f.write(f"  LR={r['lr']:6} | Optimizer={r['optimizer']:4} | Accuracy={r['best_acc']:.4f}\n")
-                best = max(model_exps, key=lambda x: x['best_acc'])
-                f.write(f"  ★ 最佳: LR={best['lr']}, Optimizer={best['optimizer']}, Accuracy={best['best_acc']:.4f}\n")
+                    f.write(f"  LR={r['lr']:6} | Optimizer={r['optimizer']:4} | Accuracy={r['best_acc']:.4f} | Loss={r['best_loss']:.4f}\n")
+                best_acc = max(model_exps, key=lambda x: x['best_acc'])
+                best_loss = min(model_exps, key=lambda x: x['best_loss'])
+                f.write(f"  ★ Best Accuracy: LR={best_acc['lr']}, Optimizer={best_acc['optimizer']}, Accuracy={best_acc['best_acc']:.4f}\n")
+                f.write(f"  ★ Lowest Loss: LR={best_loss['lr']}, Optimizer={best_loss['optimizer']}, Loss={best_loss['best_loss']:.4f}\n")
         
-        # 全局最佳
+        # Global best
         if all_results:
-            overall_best = max(all_results, key=lambda x: x['best_acc'])
+            overall_best_acc = max(all_results, key=lambda x: x['best_acc'])
+            overall_best_loss = min(all_results, key=lambda x: x['best_loss'])
             f.write(f"\n{'='*80}\n")
-            f.write(f"全局最佳配置:\n")
-            f.write(f"  Model: {overall_best['model']}\n")
-            f.write(f"  Learning Rate: {overall_best['lr']}\n")
-            f.write(f"  Optimizer: {overall_best['optimizer']}\n")
-            f.write(f"  Best Accuracy: {overall_best['best_acc']:.4f}\n")
+            f.write(f"Global Best Accuracy Configuration:\n")
+            f.write(f"  Model: {overall_best_acc['model']}\n")
+            f.write(f"  Learning Rate: {overall_best_acc['lr']}\n")
+            f.write(f"  Optimizer: {overall_best_acc['optimizer']}\n")
+            f.write(f"  Best Accuracy: {overall_best_acc['best_acc']:.4f}\n")
+            f.write(f"  Loss: {overall_best_acc['best_loss']:.4f}\n")
+            f.write(f"\nGlobal Lowest Loss Configuration:\n")
+            f.write(f"  Model: {overall_best_loss['model']}\n")
+            f.write(f"  Learning Rate: {overall_best_loss['lr']}\n")
+            f.write(f"  Optimizer: {overall_best_loss['optimizer']}\n")
+            f.write(f"  Best Loss: {overall_best_loss['best_loss']:.4f}\n")
+            f.write(f"  Accuracy: {overall_best_loss['best_acc']:.4f}\n")
         
         end_timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        f.write(f"\n结束时间: {end_timestamp}\n")
+        f.write(f"\nEnd Time: {end_timestamp}\n")
     
     print("\n" + "="*80)
-    print(f"所有实验完成！结果已保存到: {results_file}")
+    print(f"All experiments completed! Results saved to: {results_file}")
     print("="*80)
 
 
